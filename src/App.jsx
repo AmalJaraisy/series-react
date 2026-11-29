@@ -6,7 +6,16 @@ import { useState } from "react";
 function App() {
   const [runningOnly, setRunningOnly] = useState(false);
   const [sortByYear, setSortByYear] = useState(false);
+  const [savedIds, setSavedIds] = useState([]);
 
+
+  function toggleSaved(id) {
+  setSavedIds((previous) =>
+    previous.includes(id)
+      ? previous.filter((savedId) => savedId !== id)
+      : [...previous, id]
+  );
+}
 const matchingSeries = runningOnly
   ? series.filter((item) => item.ended === false)
   : series;
