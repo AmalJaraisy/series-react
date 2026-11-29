@@ -1,16 +1,24 @@
-# React + Vite
+# SeriesHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+SeriesHub is a React application that displays a catalog of series, seasons, and episodes.
 
-Currently, two official plugins are available:
+## Running the project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Questions
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Why did the votes increase in the console while the screen stayed the same?
 
-## Expanding the Oxlint configuration
+The votes increased in the console because changing a regular local variable does not tell React to update the screen. `useState` keeps the value between renders, and `setVotes` tells React to render the component again with the updated value.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### 2. Which key did you choose and why?
+
+I used the series `id` as the key because each series has a unique ID. Using the array index could associate a card with the wrong series after filtering or sorting the list.
+
+### 3. Why do we sort a copy of the array?
+
+The `.sort()` method changes the original array. Using `[...matchingSeries]` creates a separate copy, so sorting does not change the original catalog order and turning sorting off restores the initial order.
