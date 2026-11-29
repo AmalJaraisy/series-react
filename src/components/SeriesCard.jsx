@@ -10,7 +10,7 @@ function SeriesCard({title,genre,StartYear,creator,ended,nextYear,seasons})
         </span>
   </div>
   <p className="series-card__meta">{genre} · {StartYear} · {creator}</p>
-  <p className="series-card__meta">{seasons.length>0?'{$seasons.length} עונות':"עוד אין עונות"} </p>
+  <p className="series-card__meta">{seasons.length>0?`${seasons.length} עונות`:"עוד אין עונות"} </p>
   {nextYear&&(
       <p className="series-card__next">{nextYear} -עונה חדשה ב</p>
   )}

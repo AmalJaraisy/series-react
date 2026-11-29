@@ -1,5 +1,6 @@
-import Header from "./components/Header";
-import SeriesCard from "./components/SeriesCard";
+import Header from "./components/Header.jsx";
+import SeriesList from "./components/SeriesList.jsx";
+import { platform, series } from "./data/series.js";
 
 
 function App() {
@@ -8,15 +9,10 @@ function App() {
   <h1>SeriesHub</h1>
   
   <Header/>
-  <SeriesCard
-    title="Code Red"
-    genre="Thriller"
-    startYear={2020}
-    creator="Noam Shalev"
-    ended={true}
-    nextYear={undefined}
-    seasons={[1, 2, 3]}
-              />
+  <main className="page">
+  <h2 className="page__title">הסדרות ({series.length})</h2>
+  <SeriesList series={series} />
+</main>
     </>
 );
 
